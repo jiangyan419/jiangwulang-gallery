@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>江无浪同人作品展 · 少东家线上展厅</title>
+    <style>
+        :root {
+            --blue-dark: #0a4c8a;
+            --blue-mid: #1e6ec7;
+            --blue-light: #b3d9ff;
+            --bg-light: #f0f5fc;
+            --white: #ffffff;
+            --text-dark: #1a2b3c;
+            --text-soft: #4a5b6b;
+            --shadow: 0 4px 15px rgba(0,0,0,0.08);
+            --radius: 16px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Noto Serif SC", "Source Han Serif SC", "楷体", KaiTi, Georgia, serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        /* 导航栏 */
+        .navbar {
+            background: linear-gradient(135deg, #0a5cad, #1e90ff);
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 20px;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+        .navbar a:hover { background: rgba(255,255,255,0.25); }
+        /* 各区块容器 */
+        .section {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 25px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .section h2 {
+            font-size: 1.8rem;
+            color: var(--blue-dark);
+            margin-bottom: 20px;
+            border-left: 6px solid var(--blue-mid);
+            padding-left: 16px;
+        }
+        /* 横幅 */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, #e6f2ff 0%, #b3d9ff 100%);
+            border-radius: 0 0 50px 50px;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            color: var(--blue-dark);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 rgba(255,255,255,0.7);
+        }
+        .hero p {
+            color: var(--text-soft);
+            font-size: 1.1rem;
+        }
+        /* 画作网格 */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+        .gallery-grid img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid var(--blue-light);
+        }
+        .gallery-grid img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0,100,200,0.3);
+        }
+        /* 文章卡片 */
+        .article-card {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-left: 5px solid var(--blue-mid);
+        }
+        .article-card h3 { color: var(--blue-dark); margin-bottom: 5px; }
+        .article-card .author { color: #6c7a89; font-size: 0.9rem; }
+        .article-card .excerpt { margin-top: 8px; color: var(--text-soft); }
+        .article-full { display: none; margin-top: 10px; padding: 12px; background: white; border-radius: 8px; }
+        /* 视频/音频容器 */
+        .media-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+        .media-wrapper iframe, .media-wrapper video {
+            width: 100%;
+            max-width: 560px;
+            height: 315px;
+            border-radius: 12px;
+            border: none;
+        }
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--bg-light);
+            padding: 15px;
+            border-radius: 50px;
+            flex-wrap: wrap;
+        }
+        .audio-player audio {
+            flex: 1;
+            min-width: 200px;
+        }
+        .audio-player span {
+            color: var(--blue-dark);
+            font-weight: bold;
+        }
+        /* 线下应援照片墙 */
+        .photo-wall {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .photo-wall img {
+            width: calc(33.333% - 10px);
+            min-width: 100px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--blue-light);
+        }
+        /* 周边卡片 */
+        .goods-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .goods-card {
+            background: var(--bg-light);
+            border-radius: 16px;
+            padding: 15px;
+            text-align: center;
+            flex: 1 1 160px;
+            border: 1px solid var(--blue-light);
+        }
+        .goods-card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+        /* 投稿区 */
+        .contact-box {
+            background: linear-gradient(135deg, #e6f0fa, #d9e6f2);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        .contact-box a {
+            color: var(--blue-mid);
+            font-weight: bold;
+            text-decoration: none;
+            background: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 10px;
+            transition: box-shadow 0.3s;
+        }
+        .contact-box a:hover {
+            box-shadow: 0 4px 12px rgba(0,100,200,0.3);
+        }
+        /* 页脚水印 */
+        .footer-watermark {
+            text-align: right;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: rgba(0,0,0,0.2);
+        }
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .section { margin: 15px; padding: 15px; }
+            .navbar { gap: 8px; }
+            .navbar a { font-size: 0.85rem; padding: 4px 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<nav class="navbar">
+    <a href="#home">🏠 首页</a>
+    <a href="#gallery">🖼️ 画作</a>
+    <a href="#stories">📖 同人文</a>
+    <a href="#anime">🎬 动画</a>
+    <a href="#voice">🎤 语音</a>
+    <a href="#offline">🎉 线下应援</a>
+    <a href="#goods">🛍️ 周边</a>
+    <a href="#contact">✉️ 投稿</a>
+</nav>
+
+<!-- 首页横幅 -->
+<div class="hero" id="home">
+    <h1>💙 江无浪同人作品展</h1>
+    <p>燕云唯一看板郎 · 少东家心意合集</p>
+</div>
+
+<!-- 画作区 -->
+<div class="section" id="gallery">
+    <h2>🖼️ 丹青阁</h2>
+    <div class="gallery-grid">
+        <!-- 示例图片，请替换为真实画作链接 -->
+        <img src="https://placehold.co/300x400/0a5cad/white?text=江晏1" alt="江晏同人图1" onclick="openLightbox(this.src)">
+        <img src="https://placehold.co/300x400/1e90ff/white?text=江晏2" alt="江晏同人图2" onclick="openLightbox(this.src)">
+        <img src="https://placehold.co/300x400/4682b4/white?text=江晏3" alt="江晏同人图3" onclick="openLightbox(this.src)">
+        <img src="https://placehold.co/300x400/5f9ea0/white?text=江晏4" alt="江晏同人图4" onclick="openLightbox(this.src)">
+    </div>
+    <p style="margin-top:10px; color:#6c7a89;">👆 点击图片可放大查看 · 持续更新中</p>
+</div>
+
+<!-- 同人文区 -->
+<div class="section" id="stories">
+    <h2>📖 墨韵堂</h2>
+    <div class="article-card" onclick="toggleArticle(this)">
+        <h3>《江湖夜雨十年灯》</h3>
+        <div class="author">文 / 少东家·青墨</div>
+        <div class="excerpt">那一日，江晏在燕云城头独立，风雨欲来……</div>
+        <div class="article-full">
+            <p>正文：（此处粘贴完整文章内容）<br>示例段落：他手里的剑映着天光，眸子却比夜雨更温柔。江湖传言江无浪不沾血，却不知他袖中藏着半截红绳……</p>
+        </div>
+    </div>
+    <div class="article-card" onclick="toggleArticle(this)">
+        <h3>《无浪辞》</h3>
+        <div class="author">文 / 少素奚</div>
+        <div class="excerpt">你问我江晏是什么？是云，是月，是心口的朱砂……</div>
+        <div class="article-full">
+            <p>（此处粘贴完整文章内容）</p>
+        </div>
+    </div>
+    <p style="margin-top:10px; color:#6c7a89;">点击卡片展开全文阅读</p>
+</div>
+
+<!-- 动画区 -->
+<div class="section" id="anime">
+    <h2>🎬 浮光掠影</h2>
+    <div class="media-wrapper">
+        <!-- 替换为你想要的B站嵌入代码或视频链接 -->
+        <iframe src="//player.bilibili.com/player.html?bvid=BV1xx411c7mD&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe>
+        <p style="color:#6c7a89;">👆 示例视频，可替换为江晏相关剪辑或手书动画</p>
+    </div>
+</div>
+
+<!-- 语音区 -->
+<div class="section" id="voice">
+    <h2>🎤 江晏之声</h2>
+    <div class="audio-player">
+        <span>💙 语音片段1：</span>
+        <audio controls>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            您的浏览器不支持音频播放。
+        </audio>
+    </div>
+    <div class="audio-player" style="margin-top:10px;">
+        <span>💙 语音片段2：</span>
+        <audio controls>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+    <p style="margin-top:10px; color:#6c7a89;">🎧 音频来自游戏内录制或同人配音，欢迎投稿</p>
+</div>
+
+<!-- 线下应援区 -->
+<div class="section" id="offline">
+    <h2>🎉 人间烟火</h2>
+    <div class="photo-wall">
+        <img src="https://placehold.co/300x200/0a5cad/white?text=应援1" alt="线下活动1">
+        <img src="https://placehold.co/300x200/1e90ff/white?text=应援2" alt="线下活动2">
+        <img src="https://placehold.co/300x200/4682b4/white?text=应援3" alt="线下活动3">
+    </div>
+    <p style="margin-top:10px; color:#6c7a89;">📸 各城市线下应援活动返图，持更</p>
+</div>
+
+<!-- 周边区 -->
+<div class="section" id="goods">
+    <h2>🛍️ 琳琅阁</h2>
+    <div class="goods-grid">
+        <div class="goods-card">
+            <img src="https://placehold.co/200x200/87ceeb/white?text=徽章" alt="徽章">
+            <p>江无浪徽章</p>
+        </div>
+        <div class="goods-card">
+            <img src="https://placehold.co/200x200/87ceeb/white?text=挂件" alt="挂件">
+            <p>亚克力挂件</p>
+        </div>
+        <div class="goods-card">
+            <img src="https://placehold.co/200x200/87ceeb/white?text=立牌" alt="立牌">
+            <p>Q版立牌</p>
+        </div>
+    </div>
+    <p style="margin-top:10px; color:#6c7a89;">🛒 均为少东家自制同人周边，仅供爱好者交流</p>
+</div>
+
+<!-- 投稿联系区 -->
+<div class="section" id="contact">
+    <h2>✉️ 鸿雁传书</h2>
+    <div class="contact-box">
+        <p>💙 欢迎各位少东家投喂优质作品</p>
+        <p>📧 投稿邮箱：<strong>jiangwulang.fans@outlook.com</strong></p>
+        <p>📱 微博/LOFTER：@江无浪应援站</p>
+        <a href="mailto:jiangwulang.fans@outlook.com">📨 点击投稿</a>
+    </div>
+</div>
+
+<!-- 页脚水印 -->
+<div class="footer-watermark">少素奚制作 · 献给最好的江晏 💙</div>
+
+<!-- 图片灯箱 (简易版) -->
+<div id="lightbox" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:1000; justify-content:center; align-items:center;" onclick="this.style.display='none'">
+    <img id="lightbox-img" src="" style="max-width:90%; max-height:90%; border-radius:16px; border:3px solid white;">
+</div>
+
+<script>
+    // 文章展开收缩
+    function toggleArticle(card) {
+        const full = card.querySelector('.article-full');
+        if (full.style.display === 'block') {
+            full.style.display = 'none';
+        } else {
+            full.style.display = 'block';
+        }
+    }
+    // 图片灯箱
+    function openLightbox(src) {
+        document.getElementById('lightbox-img').src = src;
+        document.getElementById('lightbox').style.display = 'flex';
+    }
+    // 平滑滚动（针对部分老浏览器）
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+
+</body>
+</html>
